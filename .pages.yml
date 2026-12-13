@@ -1,0 +1,118 @@
+# Configuration de l'interface d'administration Pages CMS (app.pagescms.org)
+media:
+  input: images/chantiers
+  output: /images/chantiers
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: realisations
+    label: Chantiers / Réalisations
+    type: collection
+    path: contenu/realisations
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      fields: [titre, ville, date]
+      primary: titre
+    fields:
+      - name: titre
+        label: Titre du chantier
+        type: string
+        required: true
+        description: "Court et clair, ex. « Remplacement chauffe-eau 200 L »"
+      - name: ville
+        label: Ville
+        type: string
+        required: true
+        description: "Écrire le nom exact, ex. « Brétigny-sur-Orge ». Le chantier apparaît aussi sur la page de la ville."
+      - name: categorie
+        label: Type de travaux
+        type: select
+        required: true
+        options:
+          values:
+            - { value: depannage-plomberie, label: Dépannage }
+            - { value: recherche-de-fuite, label: Recherche de fuite }
+            - { value: chauffe-eau, label: Chauffe-eau }
+            - { value: salle-de-bain, label: Salle de bain }
+            - { value: sanitaires-wc, label: "Sanitaires, WC, robinetterie" }
+            - { value: installation-raccordement, label: Installation / raccordement }
+      - name: date
+        label: Date du chantier
+        type: date
+      - name: description
+        label: Ce qui a été fait
+        type: text
+        description: "2 ou 3 phrases pour le client, ex. « Remplacement d'un ballon de 15 ans par un modèle 200 L, groupe de sécurité neuf. »"
+      - name: photo_avant
+        label: Photo AVANT (facultatif)
+        type: image
+      - name: photo_apres
+        label: Photo APRÈS (ou photo principale)
+        type: image
+      - name: autres_photos
+        label: Autres photos (facultatif)
+        type: image
+        options:
+          multiple: { max: 8 }
+      - name: publie
+        label: Visible sur le site
+        type: boolean
+        default: true
+      - name: exemple
+        label: Chantier d'exemple (à supprimer)
+        type: boolean
+        default: false
+        hidden: true
+
+  - name: villes
+    label: Communes desservies
+    type: collection
+    path: contenu/villes
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [nom, page_dediee]
+      primary: nom
+    fields:
+      - name: nom
+        label: Nom de la commune
+        type: string
+        required: true
+      - name: page_dediee
+        label: "Créer une page « Plombier à … » pour cette commune"
+        type: boolean
+        default: false
+        description: "À cocher pour les communes principales. Sinon la commune est seulement citée dans la liste."
+      - name: ordre
+        label: Ordre d'affichage
+        type: number
+        description: "1 = en premier"
+      - name: introduction
+        label: Phrase d'introduction (si page dédiée)
+        type: text
+      - name: texte
+        label: Texte de la page (si page dédiée)
+        type: text
+        description: "Quelque chose de propre à cette commune : chantiers réalisés, type de logements, délais…"
+
+  - name: reglages
+    label: Coordonnées et infos légales
+    type: file
+    path: contenu/reglages.json
+    fields:
+      - { name: telephone, label: Téléphone affiché, type: string, required: true }
+      - { name: email, label: E-mail de contact, type: string }
+      - { name: horaires, label: Horaires, type: string }
+      - { name: nom_exploitant, label: Prénom et nom de l'exploitant, type: string }
+      - { name: siret, label: SIRET, type: string }
+      - { name: assureur_decennale, label: Assureur décennale, type: string }
+      - { name: numero_contrat, label: N° de contrat décennale, type: string }
+      - { name: zone_assurance, label: Zone couverte par l'assurance, type: string }
+      - { name: mediateur, label: Médiateur de la consommation, type: string }
+      - { name: moyens_paiement, label: Moyens de paiement acceptés, type: string }
+      - name: site_en_construction
+        label: Site en construction (masqué de Google)
+        type: boolean
+        description: "Décocher quand toutes les vraies infos sont en place."

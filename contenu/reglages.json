@@ -1,0 +1,13 @@
+{
+  "telephone": "06 00 00 00 00",
+  "email": "contact@aquarar.fr",
+  "horaires": "Lun – Sam · 8h – 19h",
+  "nom_exploitant": "[Prénom Nom]",
+  "siret": "[à compléter]",
+  "assureur_decennale": "[nom de l'assureur]",
+  "numero_contrat": "[à compléter]",
+  "zone_assurance": "France métropolitaine",
+  "mediateur": "[nom et coordonnées du médiateur]",
+  "moyens_paiement": "[à compléter : virement, chèque, carte…]",
+  "site_en_construction": true
+}

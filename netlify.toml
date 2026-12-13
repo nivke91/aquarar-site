@@ -1,0 +1,13 @@
+# Netlify reconstruit le site à chaque modification (depuis Pages CMS ou GitHub)
+[build]
+  command = "python outils/generer_site.py"
+  publish = "public"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"
+
+# Cache des photos (7 jours)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
