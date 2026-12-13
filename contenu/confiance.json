@@ -1,0 +1,73 @@
+{
+  "prenom": "[Prénom]",
+  "photo": "",
+  "annees_experience": "",
+  "presentation": "[2 ou 3 phrases : votre parcours, depuis quand vous êtes plombier, pourquoi vous vous êtes installé à votre compte.]\n[Ce qui compte pour vous : être joignable, annoncer le prix avant, laisser le chantier propre…]",
+  "delai_devis": "48 h",
+  "deplacement": "[à préciser, ex. « offert si le devis est accepté »]",
+  "engagements": [
+    {
+      "titre": "Assuré décennale",
+      "texte": "Travaux garantis 10 ans"
+    },
+    {
+      "titre": "Prix annoncé avant",
+      "texte": "Aucune surprise sur la facture"
+    },
+    {
+      "titre": "Devis sous 48 h",
+      "texte": "Gratuit et détaillé"
+    },
+    {
+      "titre": "Artisan local",
+      "texte": "Basé à Leudeville (91)"
+    }
+  ],
+  "lien_avis_google": "",
+  "note_google": "",
+  "nombre_avis_google": "",
+  "avis": [],
+  "tarifs_intro": "Prix indicatifs TTC, main-d'œuvre comprise, hors fournitures sauf mention contraire. Le prix exact est toujours confirmé par un devis gratuit avant le début des travaux.",
+  "tarifs": [
+    {
+      "prestation": "Déplacement et diagnostic",
+      "prix": "",
+      "detail": "Sud de l'Essonne, environ 20 km autour de Leudeville"
+    },
+    {
+      "prestation": "Recherche de fuite",
+      "prix": "",
+      "detail": "Sans casse inutile"
+    },
+    {
+      "prestation": "Remplacement du mécanisme de chasse d'eau",
+      "prix": "",
+      "detail": "Fourniture comprise"
+    },
+    {
+      "prestation": "Remplacement d'un mitigeur (évier ou lavabo)",
+      "prix": "",
+      "detail": "Hors fourniture du mitigeur"
+    },
+    {
+      "prestation": "Débouchage évier ou lavabo",
+      "prix": "",
+      "detail": ""
+    },
+    {
+      "prestation": "Remplacement du groupe de sécurité",
+      "prix": "",
+      "detail": "Fourniture comprise"
+    },
+    {
+      "prestation": "Pose d'un chauffe-eau électrique 200 L",
+      "prix": "",
+      "detail": "Hors fourniture du ballon"
+    },
+    {
+      "prestation": "Remplacement d'un WC complet",
+      "prix": "",
+      "detail": "Hors fourniture du WC"
+    }
+  ]
+}

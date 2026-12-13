@@ -121,3 +121,63 @@ content:
         label: Site en construction (masqué de Google)
         type: boolean
         description: "Décocher quand toutes les vraies infos sont en place."
+
+  - name: confiance
+    label: Présentation, avis et tarifs
+    type: file
+    path: contenu/confiance.json
+    format: json
+    fields:
+      - { name: prenom, label: Votre prénom, type: string }
+      - name: photo
+        label: Votre photo
+        type: image
+        description: "En tenue de travail ou devant le camion, de face et souriant. Les clients aiment voir qui va venir chez eux."
+      - name: annees_experience
+        label: Années d'expérience
+        type: string
+        description: "Un nombre, ex. 12. Laisser vide pour ne pas l'afficher."
+      - name: presentation
+        label: Votre présentation
+        type: text
+        description: "2 à 4 phrases : votre parcours et ce qui compte pour vous. Une ligne = un paragraphe."
+      - { name: delai_devis, label: "Délai d'envoi du devis (ex. 48 h)", type: string }
+      - name: deplacement
+        label: Politique de déplacement
+        type: string
+        description: "Ex. « 40 € dans un rayon de 20 km, offert si le devis est accepté »"
+      - name: engagements
+        label: Engagements (bandeau sous l'en-tête, 4 maximum)
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: titre, label: Titre court, type: string }
+          - { name: texte, label: Précision, type: string }
+      - name: lien_avis_google
+        label: Lien vers vos avis Google
+        type: string
+        description: "Lien de la fiche Google Business (bouton « Partager » sur la fiche)."
+      - { name: note_google, label: "Note Google (ex. 4,9)", type: string }
+      - { name: nombre_avis_google, label: Nombre d'avis Google, type: string }
+      - name: avis
+        label: Avis clients affichés (6 maximum)
+        type: object
+        list: { max: 6 }
+        description: "Recopier uniquement de vrais avis, avec l'accord du client. Jamais d'avis inventés (c'est illégal)."
+        fields:
+          - { name: nom, label: "Prénom et initiale (ex. Sophie M.)", type: string }
+          - { name: ville, label: Ville, type: string }
+          - { name: note, label: Étoiles (1 à 5), type: number }
+          - { name: texte, label: Texte de l'avis, type: text }
+      - name: tarifs_intro
+        label: Phrase d'introduction des tarifs
+        type: text
+      - name: tarifs
+        label: Tarifs indicatifs
+        type: object
+        list: true
+        description: "Prix « à partir de » en euros. Écrire juste le nombre (ex. 89) ou un texte (ex. « sur devis »)."
+        fields:
+          - { name: prestation, label: Prestation, type: string }
+          - { name: prix, label: Prix à partir de (€), type: string }
+          - { name: detail, label: Précision (facultatif), type: string }
