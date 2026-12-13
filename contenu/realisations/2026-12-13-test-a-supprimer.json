@@ -1,0 +1,10 @@
+{
+  "titre": "TEST - a supprimer",
+  "ville": "Leudeville",
+  "categorie": "chauffe-eau",
+  "date": "2026-12-13",
+  "description": "Chantier de test pour verifier la mise a jour automatique.",
+  "photo_apres": "/images/chantiers/test-chantier.jpg",
+  "publie": true,
+  "exemple": false
+}
