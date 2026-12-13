@@ -1,10 +1,11 @@
 {
   "telephone": "06 00 00 00 00",
-  "adresse": "69 route d'Évry, 91630 Leudeville",
+  "adresse": "Leudeville",
   "email": "contact@aquarar.fr",
   "horaires": "Lun – Sam · 8h – 19h",
   "nom_exploitant": "[Prénom Nom]",
   "siret": "[à compléter]",
+  "adresse_legale": "69 route d'Évry, 91630 Leudeville",
   "assureur_decennale": "[nom de l'assureur]",
   "numero_contrat": "[à compléter]",
   "zone_assurance": "France métropolitaine",

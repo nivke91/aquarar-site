@@ -103,11 +103,15 @@ content:
     path: contenu/reglages.json
     fields:
       - { name: telephone, label: Téléphone affiché, type: string, required: true }
-      - { name: adresse, label: Adresse (carte Google Maps), type: string }
+      - { name: adresse, label: Lieu affiché sur la carte (ex. Leudeville), type: string }
       - { name: email, label: E-mail de contact, type: string }
       - { name: horaires, label: Horaires, type: string }
       - { name: nom_exploitant, label: Prénom et nom de l'exploitant, type: string }
       - { name: siret, label: SIRET, type: string }
+      - name: adresse_legale
+        label: Adresse de l'entreprise (mentions légales uniquement)
+        type: string
+        description: "Obligatoire dans les mentions légales. Peut être une adresse de domiciliation."
       - { name: assureur_decennale, label: Assureur décennale, type: string }
       - { name: numero_contrat, label: N° de contrat décennale, type: string }
       - { name: zone_assurance, label: Zone couverte par l'assurance, type: string }
