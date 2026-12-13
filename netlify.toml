@@ -2,6 +2,9 @@
 [build]
   command = "python outils/generer_site.py"
   publish = "public"
+  # Économie de crédits : on ne reconstruit pas quand seules des photos sont envoyées.
+  # Elles partent avec l'enregistrement suivant de la fiche chantier.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)images/'"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
