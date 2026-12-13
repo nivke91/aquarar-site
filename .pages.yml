@@ -103,6 +103,7 @@ content:
     path: contenu/reglages.json
     fields:
       - { name: telephone, label: Téléphone affiché, type: string, required: true }
+      - { name: adresse, label: Adresse (carte Google Maps), type: string }
       - { name: email, label: E-mail de contact, type: string }
       - { name: horaires, label: Horaires, type: string }
       - { name: nom_exploitant, label: Prénom et nom de l'exploitant, type: string }

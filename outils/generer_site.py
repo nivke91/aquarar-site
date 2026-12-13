@@ -15,6 +15,7 @@ import sys
 import unicodedata
 from datetime import date
 from html import escape
+from urllib.parse import quote
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RACINE, "outils"))
@@ -304,6 +305,8 @@ def page_accueil():
           .replace("{{PIED_VILLES}}", liste_pied_villes())
           .replace("{{MENTIONS_PIED}}", MENTIONS_PIED)
           .replace("{{ROBOTS}}", ROBOTS)
+          .replace("{{ADRESSE_URL}}", quote(R.get("adresse", "Leudeville")))
+          .replace("{{ADRESSE}}", escape(R.get("adresse", "Leudeville")))
           .replace("06 00 00 00 00", TEL_AFFICHE)
           .replace("+33600000000", TEL_LIEN)
           .replace("contact@aquarar.fr", escape(R.get("email", "")))

@@ -158,9 +158,12 @@
       <p class="sous-titre" style="margin-bottom:0">Basé à Leudeville, j'interviens dans un rayon d'environ 20 km, notamment à :</p>
       <ul class="villes">{{VILLES}}</ul>
     </div>
-    <div class="carte-zone" aria-hidden="true">
-      <div class="pin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Leudeville</div>
-      <span class="rayon">Emplacement carte Google Maps</span>
+    <div class="carte-zone" id="carte" data-adresse="{{ADRESSE}}">
+      <div class="pin"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>{{ADRESSE}}
+        <button type="button" class="btn btn-plein" id="afficher-carte">Afficher la carte</button>
+        <a class="itineraire" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ADRESSE_URL}}" target="_blank" rel="noopener">Itinéraire Google Maps ↗</a>
+      </div>
+      <span class="rayon">La carte est fournie par Google (cookies Google au chargement).</span>
     </div>
   </div>
 </section>
@@ -281,6 +284,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') fermer(); })
 
 // Menu mobile : refermer après clic
 document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('ouvert')));
+
+// Carte Google Maps chargée seulement au clic (pas de cookies Google avant)
+document.getElementById('afficher-carte')?.addEventListener('click', () => {
+  const c = document.getElementById('carte');
+  const q = encodeURIComponent(c.dataset.adresse);
+  c.innerHTML = `<iframe title="Carte : ${c.dataset.adresse}" src="https://www.google.com/maps?q=${q}&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+});
 
 // Formulaire : envoi à Netlify Forms sans quitter la page
 const formDevis = document.getElementById('form-devis');
