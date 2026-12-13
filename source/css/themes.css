@@ -1,0 +1,91 @@
+/* =====================================================
+   THÈMES DU SITE
+   Le thème actif se choisit dans Pages CMS
+   (Coordonnées et infos légales → Thème du site).
+   « eau » = thème d'origine, défini dans site.css.
+   ===================================================== */
+
+/* 2. Ardoise & cuivre : sobre, haut de gamme, artisan */
+html[data-theme="ardoise"]{
+  --primaire:#26313a;
+  --secondaire:#a8612b;
+  --clair:#f4efe9;
+  --accent:#c4702f;
+  --accent-fonce:#a65a1f;
+  --texte:#22282d;
+  --gris:#5f646a;
+  --bord:#e4dcd2;
+  --tres-fonce:#161d23;
+  --sur-fonce:#e6dccf;
+  --accent-clair:#f0b27f;
+  --degrade-1:rgba(31,40,48,.96);
+  --degrade-2:rgba(74,62,52,.90);
+  --police-titres:Georgia,"Times New Roman",serif;
+  --ombre:0 10px 30px rgba(38,49,58,.12);
+}
+
+/* 3. Vert d'eau : moderne, frais, rassurant */
+html[data-theme="vert"]{
+  --primaire:#0f4a4f;
+  --secondaire:#12877f;
+  --clair:#e7f5f3;
+  --accent:#f2b705;
+  --accent-fonce:#d39e00;
+  --texte:#1b2b2c;
+  --gris:#566a6b;
+  --bord:#d3e8e5;
+  --tres-fonce:#0a3236;
+  --sur-fonce:#cdeae6;
+  --accent-clair:#ffd95a;
+  --degrade-1:rgba(15,74,79,.95);
+  --degrade-2:rgba(18,135,127,.86);
+  --ombre:0 10px 30px rgba(15,74,79,.12);
+}
+html[data-theme="vert"] .btn-accent{color:#1b2b2c}
+
+/* 4. Marine & rouge : urgence, dépannage, très visible */
+html[data-theme="rouge"]{
+  --primaire:#14213d;
+  --secondaire:#1f5fae;
+  --clair:#eef2f8;
+  --accent:#e63946;
+  --accent-fonce:#c62835;
+  --texte:#1a1f2b;
+  --gris:#5a6272;
+  --bord:#dde3ee;
+  --tres-fonce:#0b1426;
+  --sur-fonce:#d5deee;
+  --accent-clair:#ff9aa2;
+  --degrade-1:rgba(20,33,61,.97);
+  --degrade-2:rgba(31,62,120,.90);
+  --graisse-titres:800;
+  --ombre:0 10px 30px rgba(20,33,61,.12);
+}
+
+/* 5. Bleu royal & jaune : énergique, couleurs « métier » */
+html[data-theme="royal"]{
+  --primaire:#1b2f7a;
+  --secondaire:#2453d4;
+  --clair:#eef2ff;
+  --accent:#ffc300;
+  --accent-fonce:#e0ab00;
+  --texte:#1a1d2e;
+  --gris:#575d75;
+  --bord:#dfe4f7;
+  --tres-fonce:#111d4d;
+  --sur-fonce:#d6defa;
+  --accent-clair:#ffd84d;
+  --degrade-1:rgba(27,47,122,.96);
+  --degrade-2:rgba(36,83,212,.88);
+  --rayon:8px;
+  --graisse-titres:800;
+  --ombre:0 10px 30px rgba(27,47,122,.12);
+}
+html[data-theme="royal"] .btn-accent{color:#1a1d2e}
+
+/* Sélecteur d'aperçu (visible seulement quand le site est « en construction ») */
+.choix-theme{position:fixed;left:16px;bottom:16px;z-index:999;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px 12px;font:600 .8rem/1.2 system-ui,sans-serif;color:#333;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100% - 32px)}
+.choix-theme button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer;padding:0}
+.choix-theme button.actif{box-shadow:0 0 0 3px #222}
+.choix-theme .nom{min-width:110px}
+@media (max-width:900px){.choix-theme{bottom:84px}}

@@ -117,6 +117,17 @@ content:
       - { name: zone_assurance, label: Zone couverte par l'assurance, type: string }
       - { name: mediateur, label: Médiateur de la consommation, type: string }
       - { name: moyens_paiement, label: Moyens de paiement acceptés, type: string }
+      - name: theme
+        label: Thème du site (couleurs)
+        type: select
+        options:
+          values:
+            - { value: eau, label: "Eau & orange (bleu nuit, orange)" }
+            - { value: ardoise, label: "Ardoise & cuivre (gris anthracite, cuivre)" }
+            - { value: vert, label: "Vert d'eau (vert canard, jaune)" }
+            - { value: rouge, label: "Marine & rouge (bleu marine, rouge)" }
+            - { value: royal, label: "Bleu royal & jaune" }
+        description: "Pour comparer avant de choisir : utilisez les pastilles en bas à gauche du site tant qu'il est en construction."
       - name: site_en_construction
         label: Site en construction (masqué de Google)
         type: boolean

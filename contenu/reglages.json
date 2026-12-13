@@ -11,5 +11,6 @@
   "zone_assurance": "France métropolitaine",
   "mediateur": "[nom et coordonnées du médiateur]",
   "moyens_paiement": "[à compléter : virement, chèque, carte…]",
+  "theme": "eau",
   "site_en_construction": true
 }

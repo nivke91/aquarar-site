@@ -36,7 +36,42 @@ def slugifier(texte):
     return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 
 
+THEMES = [("eau", "Eau & orange", "#0a3d62", "#f28c28"), ("ardoise", "Ardoise & cuivre", "#26313a", "#c4702f"),
+          ("vert", "Vert d'eau", "#0f4a4f", "#f2b705"), ("rouge", "Marine & rouge", "#14213d", "#e63946"),
+          ("royal", "Bleu royal & jaune", "#1b2f7a", "#ffc300")]
+
+
+def selecteur_themes():
+    """Petit sélecteur pour comparer les thèmes, affiché seulement en mode « en construction »."""
+    boutons = "".join(f'<button type="button" data-t="{t}" title="{n}" style="background:linear-gradient(135deg,{c1} 50%,{c2} 50%)"></button>'
+                      for t, n, c1, c2 in THEMES)
+    noms = json.dumps({t: n for t, n, _, _ in THEMES}, ensure_ascii=False)
+    return f"""<div class="choix-theme" aria-label="Aperçu des thèmes">Thème :{boutons}<span class="nom"></span></div>
+<script>(() => {{
+  const noms = {noms}, html = document.documentElement, defaut = html.dataset.theme;
+  const z = document.querySelector('.choix-theme');
+  const appliquer = t => {{ html.dataset.theme = t; z.querySelectorAll('button').forEach(b => b.classList.toggle('actif', b.dataset.t === t));
+    z.querySelector('.nom').textContent = noms[t] + (t === defaut ? ' (actuel)' : ''); sessionStorage.setItem('theme', t); }};
+  z.addEventListener('click', e => e.target.dataset.t && appliquer(e.target.dataset.t));
+  appliquer(new URLSearchParams(location.search).get('theme') || sessionStorage.getItem('theme') || defaut);
+}})();</script>
+"""
+
+
+def habiller(html):
+    """Ajoute le thème choisi à chaque page (et le sélecteur d'aperçu en mode construction)."""
+    theme = R.get("theme") if R.get("theme") in {t for t, *_ in THEMES} else "eau"
+    html = html.replace('<html lang="fr">', f'<html lang="fr" data-theme="{theme}">', 1)
+    html = html.replace('<link rel="stylesheet" href="css/site.css">',
+                        '<link rel="stylesheet" href="css/site.css">\n<link rel="stylesheet" href="css/themes.css">', 1)
+    if MAQUETTE:
+        html = html.replace("</body>", selecteur_themes() + "</body>", 1)
+    return html
+
+
 def ecrire(nom, html):
+    if nom.endswith(".html"):
+        html = habiller(html)
     with io.open(os.path.join(SORTIE, nom), "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
 
